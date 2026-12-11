@@ -4,16 +4,31 @@
 :toc:
 :toclevels: 2
 
+[[prerequisites]]
+== Prerequisites
+
+`git`, `bash` and https://mise.jdx.dev/installing-mise.html[mise]. `./launcher.sh --setup` uses mise to install the pinned toolchain below. Install mise with one of the commands below. On Windows, run the launcher from Git Bash with `mise` on its `PATH`; under WSL, install mise inside the Linux distribution instead of with `winget`.
+
+[source,bash]
+----
+brew install mise                                          # macOS
+sudo dnf copr enable jdxcode/mise && sudo dnf install mise # Fedora
+winget install jdx.mise                                    # Windows
+# anything else: download the installer and read it
+curl -fsSLo mise-install.sh https://mise.run && less mise-install.sh
+----
+
+If you are happy with the script, run it with `sh mise-install.sh`. It puts `mise` in `~/.local/bin`; make sure that directory is on your `PATH`.
+
 == Quick Start
 
 [source,bash]
 ----
-./launcher.sh --setup
-./launcher.sh --doctor
-./launcher.sh --start
+./launcher.sh --setup                  # also runs --doctor at the end
+mise exec -- ./launcher.sh --start
 ----
 
-Then open `http://127.0.0.1:8000` in your browser, or run `just serve` in the foreground.
+Then open `http://127.0.0.1:8000` in your browser, or run `mise exec -- just serve` in the foreground. `mise exec --` puts the tools from `mise.lock` on `PATH`; drop it if your shell runs `mise activate`.
 
 == Toolchain
 

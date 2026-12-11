@@ -30,17 +30,19 @@ Unlike purely decorative mockups, every cell on the 10x10 torus playfield execut
 
 == Quick Start
 
+Prerequisite: https://mise.jdx.dev/installing-mise.html[mise] (it installs Bun, Zig, just and the rest from `mise.lock`); see link:docs/SETUP.adoc#prerequisites[`docs/SETUP.adoc` § Prerequisites].
+
 [source,bash]
 ----
 git clone https://github.com/catachresis-colloquium/befunge93-vault-cracker
 cd befunge93-vault-cracker
 
-# Provision tools / verify environment and start in browser
-./launcher.sh --doctor
-just serve
+# Provision the pinned tools (runs --doctor at the end), then serve in the foreground
+./launcher.sh --setup
+mise exec -- just serve
 ----
 
-Open `http://127.0.0.1:8000` in your browser (or run `./launcher.sh --start` for background XDG-managed execution).
+Open `http://127.0.0.1:8000` in your browser (or run `mise exec -- ./launcher.sh --start` for background XDG-managed execution). `mise exec --` puts the tools from `mise.lock` on `PATH`; it is not needed if your shell already runs `mise activate`.
 
 [[ai-install]]
 == AI-Assisted Installation
